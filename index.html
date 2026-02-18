@@ -5,9 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>For You, Rupal ❤️</title>
   <meta name="description" content="A cinematic little website, made with love." />
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <!-- Main fonts -->
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Great+Vibes&display=swap" rel="stylesheet">
+
+  <!-- Handwritten font for letter -->
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&display=swap" rel="stylesheet">
 
   <style>
     :root{
@@ -42,6 +48,25 @@
     /* CANVAS */
     #stars{position:fixed; inset:0; pointer-events:none; z-index:0; opacity:.75}
     #confetti{position:fixed; inset:0; pointer-events:none; z-index:1}
+
+    /* DIVIDER */
+    .divider{
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      gap:12px;
+      margin:34px 0 10px;
+      color:rgba(255,255,255,.55);
+      letter-spacing:2px;
+      font-size:12px;
+      text-transform:uppercase;
+    }
+    .divider::before,.divider::after{
+      content:"";
+      height:1px;
+      width:120px;
+      background:linear-gradient(90deg, transparent, rgba(255,255,255,.20), transparent);
+    }
 
     /* INTRO + LOCK */
     .overlay{
@@ -106,9 +131,10 @@
       cursor:pointer;
       border-radius:14px;
       padding:12px 18px;
-      font-weight:700;
-      transition:.2s transform;
+      font-weight:800;
+      transition:.2s transform, .25s filter;
     }
+    .btn:hover{filter:brightness(1.06)}
     .btn:active{transform:scale(.98)}
     .btn-primary{
       background:linear-gradient(135deg,var(--accent),var(--accent-2));
@@ -177,7 +203,6 @@
     }
 
     .hero p{margin:8px 0 16px; color:var(--muted)}
-
     .cta{display:flex; gap:12px; flex-wrap:wrap}
 
     .photo-frame{
@@ -187,6 +212,13 @@
       aspect-ratio:4/5;
       border:1px solid rgba(255,255,255,.10);
       box-shadow:0 12px 50px rgba(0,0,0,.35);
+    }
+    .photo-frame::after{
+      content:"";
+      position:absolute; inset:0;
+      background:radial-gradient(600px 400px at 50% 20%, rgba(255,209,102,.12), transparent),
+                 linear-gradient(180deg, rgba(0,0,0,.10), rgba(0,0,0,.45));
+      pointer-events:none;
     }
     .photo-frame img{
       width:100%;
@@ -207,12 +239,13 @@
       border-radius:999px;
       font-size:14px;
       backdrop-filter: blur(10px);
+      z-index:2;
     }
 
     /* SECTIONS */
     section{margin:56px 0; z-index:2; position:relative;}
-    .section-title{font-size:28px; font-weight:800; margin:0 0 18px}
-    .subtitle{color:var(--muted); margin-top:-6px}
+    .section-title{font-size:28px; font-weight:900; margin:0 0 14px}
+    .subtitle{color:var(--muted); margin-top:-4px}
 
     .card{
       background:var(--card);
@@ -245,11 +278,34 @@
       box-shadow:0 0 0 4px rgba(255,209,102,.18);
     }
 
-    /* GALLERY */
+    /* FILM STRIP GALLERY */
+    .film-strip{
+      position:relative;
+      border-radius:22px;
+      overflow:hidden;
+      border:1px solid rgba(255,255,255,.12);
+      background:linear-gradient(135deg, rgba(255,255,255,.04), rgba(255,255,255,.02));
+      padding:16px;
+    }
+    .strip-holes{
+      display:flex;
+      justify-content:space-between;
+      gap:10px;
+      margin-bottom:12px;
+      opacity:.65;
+    }
+    .hole{
+      width:18px;
+      height:12px;
+      border-radius:6px;
+      background:rgba(255,255,255,.10);
+      border:1px solid rgba(255,255,255,.12);
+    }
+
     .gallery{
       display:grid;
       grid-template-columns:repeat(6,1fr);
-      gap:8px;
+      gap:10px;
     }
     @media (max-width:900px){ .gallery{grid-template-columns:repeat(3,1fr)} }
 
@@ -272,21 +328,38 @@
       filter:saturate(1.2);
     }
 
-    /* LETTER */
-    .letter{
-      font-size:16px;
-      white-space:pre-wrap;
-      background:linear-gradient(180deg,#ffffff06,#ffffff03);
-      border:1px dashed rgba(255,255,255,.22);
-    }
-
-    footer{
-      margin:40px 0 24px;
-      text-align:center;
-      color:var(--muted);
-      font-size:13px;
-      z-index:2;
+    /* LETTER - HANDWRITTEN */
+    .letter-card{
+      background:linear-gradient(180deg, #fff7e6, #fff1d2);
+      color:#1b1b1b;
+      border:1px solid rgba(0,0,0,.10);
+      border-radius:22px;
+      padding:22px;
+      box-shadow:0 18px 60px rgba(0,0,0,.30);
       position:relative;
+      overflow:hidden;
+    }
+    .letter-card::before{
+      content:"";
+      position:absolute; inset:0;
+      background:
+        radial-gradient(700px 500px at 20% 0%, rgba(255,209,102,.30), transparent),
+        radial-gradient(700px 500px at 90% 60%, rgba(124,58,237,.12), transparent);
+      opacity:.55;
+      pointer-events:none;
+    }
+    .letter-text{
+      position:relative;
+      font-family:"Caveat", cursive;
+      font-size:26px;
+      line-height:1.25;
+      white-space:pre-wrap;
+    }
+    .letter-small{
+      position:relative;
+      margin-top:12px;
+      font-size:13px;
+      color:rgba(0,0,0,.65);
     }
 
     /* MUSIC */
@@ -311,7 +384,7 @@
       border:none;
       color:#fff;
       cursor:pointer;
-      font-weight:800;
+      font-weight:900;
     }
 
     /* TYPEWRITER */
@@ -387,11 +460,11 @@
     .lb-btn{
       pointer-events:auto;
       cursor:pointer;
-      font-weight:800;
+      font-weight:900;
       user-select:none;
     }
 
-    /* SECRET REVEAL */
+    /* REVEAL */
     .reveal{
       display:none;
       margin-top:14px;
@@ -399,6 +472,15 @@
       border-radius:18px;
       border:1px solid rgba(255,255,255,.14);
       background:linear-gradient(135deg, rgba(255,209,102,.10), rgba(124,58,237,.10));
+    }
+
+    footer{
+      margin:40px 0 24px;
+      text-align:center;
+      color:var(--muted);
+      font-size:13px;
+      z-index:2;
+      position:relative;
     }
   </style>
 </head>
@@ -461,6 +543,8 @@
       </div>
     </section>
 
+    <div class="divider fade">✦ ✦ ✦</div>
+
     <!-- WHY I LOVE YOU -->
     <section class="fade">
       <h2 class="section-title">Why I love you</h2>
@@ -476,39 +560,78 @@
       </div>
     </section>
 
+    <div class="divider fade">OUR STORY</div>
+
     <!-- TIMELINE -->
     <section class="fade">
       <h2 class="section-title">Our little timeline</h2>
       <p class="subtitle">Change these dates to your story 💫</p>
 
       <div class="timeline">
-        <div class="moment"><div class="dot"></div><div class="card"><strong>First Trip</strong><br><span class="t">13 Oct 2023</span> — I still remember the butterflies.</div></div>
-        <div class="moment"><div class="dot"></div><div class="card"><strong>First Movie</strong><br><span class="t">23 Dec 2023</span> — We talked for hours like it was minutes.</div></div>
-        <div class="moment"><div class="dot"></div><div class="card"><strong>Officially us</strong><br><span class="t">30 May 2024</span> — Best decision ever.</div></div>
+        <div class="moment"><div class="dot"></div><div class="card"><strong>First hello</strong><br><span class="t">12 Feb 2023</span> — I still remember the butterflies.</div></div>
+        <div class="moment"><div class="dot"></div><div class="card"><strong>First coffee</strong><br><span class="t">28 May 2023</span> — We talked for hours like it was minutes.</div></div>
+        <div class="moment"><div class="dot"></div><div class="card"><strong>Officially us</strong><br><span class="t">15 Aug 2023</span> — Best decision ever.</div></div>
       </div>
     </section>
 
-    <!-- GALLERY -->
+    <div class="divider fade">MEMORIES</div>
+
+    <!-- FILM STRIP GALLERY -->
     <section class="fade">
       <h2 class="section-title">Favorite snapshots</h2>
       <p class="subtitle">Tap any memory to view it full-screen ✨</p>
 
-      <div class="gallery" id="gallery">
-        <div class="g"><img src="Memories/Memories 1.jpeg" alt="Memory 1"/></div>
-        <div class="g"><img src="Memories/Memories 2.jpeg" alt="Memory 2"/></div>
-        <div class="g"><img src="Memories/Memories 3.jpeg" alt="Memory 3"/></div>
-        <div class="g"><img src="Memories/Memories 4.jpeg" alt="Memory 4"/></div>
-        <div class="g"><img src="Memories/Memories 5.jpeg" alt="Memory 5"/></div>
-        <div class="g"><img src="Memories/Memories 6.jpeg" alt="Memory 6"/></div>
+      <div class="film-strip">
+        <div class="strip-holes">
+          <div class="hole"></div><div class="hole"></div><div class="hole"></div><div class="hole"></div>
+          <div class="hole"></div><div class="hole"></div><div class="hole"></div><div class="hole"></div>
+          <div class="hole"></div><div class="hole"></div><div class="hole"></div><div class="hole"></div>
+        </div>
+
+        <div class="gallery" id="gallery">
+          <div class="g"><img src="Memories/Memories 1.jpeg" alt="Memory 1"/></div>
+          <div class="g"><img src="Memories/Memories 2.jpeg" alt="Memory 2"/></div>
+          <div class="g"><img src="Memories/Memories 3.jpeg" alt="Memory 3"/></div>
+          <div class="g"><img src="Memories/Memories 4.jpeg" alt="Memory 4"/></div>
+          <div class="g"><img src="Memories/Memories 5.jpeg" alt="Memory 5"/></div>
+          <div class="g"><img src="Memories/Memories 6.jpeg" alt="Memory 6"/></div>
+        </div>
+
+        <div class="strip-holes" style="margin-top:12px; margin-bottom:0">
+          <div class="hole"></div><div class="hole"></div><div class="hole"></div><div class="hole"></div>
+          <div class="hole"></div><div class="hole"></div><div class="hole"></div><div class="hole"></div>
+          <div class="hole"></div><div class="hole"></div><div class="hole"></div><div class="hole"></div>
+        </div>
       </div>
     </section>
+
+    <div class="divider fade">THE DAY</div>
 
     <!-- COUNTDOWN -->
     <section class="card fade">
       <h2 class="section-title" style="margin-bottom:4px">Countdown to our special day</h2>
       <p class="subtitle" style="margin-top:0">Counting down to <b>19 February 2026</b> ❤️</p>
-      <div id="countdown" style="font-size:22px; font-weight:800; margin-top:10px"></div>
+      <div id="countdown" style="font-size:22px; font-weight:900; margin-top:10px"></div>
     </section>
+
+    <div class="divider fade">YOUR PLAN</div>
+
+    <!-- DATE PLAN SECTION -->
+    <section class="fade">
+      <h2 class="section-title">Your Birthday Plan 🎁</h2>
+      <p class="subtitle">A small plan, for the biggest smile.</p>
+
+      <div class="grid grid-3">
+        <div class="card"><h3>1) Coffee Date ☕</h3><p>Just us, and endless talking like always.</p></div>
+        <div class="card"><h3>2) Surprise Gift 🎀</h3><p>Something cute… and something meaningful.</p></div>
+        <div class="card"><h3>3) Dinner Night 🍽️</h3><p>Good food, good mood, and you looking beautiful.</p></div>
+        <div class="card"><h3>4) Walk + Photos 🌙</h3><p>Little memories for our film-strip.</p></div>
+        <div class="card"><h3>5) Cake Time 🎂</h3><p>One wish… and I’ll be the reason it happens.</p></div>
+        <div class="card"><h3>6) Long Hug 🫂</h3><p>Because this is where my peace lives.</p></div>
+      </div>
+    </section>
+
+    <div class="divider fade">SURPRISE</div>
 
     <!-- SURPRISE -->
     <section class="card surprise fade">
@@ -535,16 +658,25 @@
       </div>
     </section>
 
+    <div class="divider fade">THE LETTER</div>
+
     <!-- LETTER -->
     <section id="letter" class="fade">
       <h2 class="section-title">A little letter to you</h2>
-      <div class="card letter" contenteditable="true" aria-label="Love letter">
+
+      <div class="letter-card">
+        <div class="letter-text" contenteditable="true" aria-label="Love letter">
 Dear Rupal,
 
 I made this for you because you deserve every bit of love and sparkle. Thank you for being my safe place, my loudest laugh, and my softest hug. No matter how busy life gets, I want you to know: I choose you — today and every day.
 
 Forever your fan,
 Sugga
+        </div>
+
+        <div class="letter-small">
+          Tip: You can click and edit this letter directly.
+        </div>
       </div>
     </section>
 
@@ -743,7 +875,6 @@ Sugga
       }
     });
 
-    // Start movie button = play music + confetti
     document.getElementById('startMovie').addEventListener('click', async () => {
       burst(window.innerWidth * 0.5, window.innerHeight * 0.25);
       try { await audio.play(); playBtn.textContent = "Pause"; } catch(e){}
@@ -810,14 +941,14 @@ Sugga
     resize();
 
     function burst(x, y){
-      for(let i=0;i<140;i++){
+      for(let i=0;i<150;i++){
         particles.push({
           x, y,
           vx:(Math.random()-0.5)*6,
           vy:Math.random()*-6-2,
           g:0.12+Math.random()*0.08,
           s:2+Math.random()*3,
-          life:90+Math.random()*50,
+          life:95+Math.random()*55,
           c: Math.random()<.5 ? '#ffd166' : '#7c3aed'
         });
       }
@@ -833,7 +964,7 @@ Sugga
         p.y += p.vy;
         p.vy += p.g;
 
-        ctx.globalAlpha = Math.max(p.life/140, .2);
+        ctx.globalAlpha = Math.max(p.life/150, .2);
         ctx.fillStyle = p.c;
         ctx.fillRect(p.x, p.y, p.s, p.s);
       }
