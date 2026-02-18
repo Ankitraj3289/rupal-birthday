@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>For You, Rupal ❤️</title>
+  <meta name="description" content="A little website, made with love." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Great+Vibes&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg: #0f0f14;      /* Deep night */
+      --card: #171720;    /* Card */
+      --text: #f7f7fb;    /* Primary text */
+      --muted:#b9b9c7;    /* Muted text */
+      --accent:#ffd166;   /* Cinematic gold */
+      --accent-2:#7c3aed; /* Royal purple */
+      --glow: 0 0 30px rgba(255,107,158,.35);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; font-family:Poppins,system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,Noto Sans,sans-serif;
+      background: radial-gradient(1200px 600px at 90% -10%,rgba(255,107,158,.12),transparent),
+                  radial-gradient(1000px 500px at -10% 20%,rgba(139,92,246,.12),transparent),
+                  var(--bg);
+      color:var(--text); line-height:1.6; letter-spacing:.2px;
+    }
+    a{color:var(--accent)}
+    .container{max-width:1100px; margin:0 auto; padding:24px}
+    .hero{position:relative; display:grid; gap:24px; align-items:center; grid-template-columns:1.1fr .9fr; padding:40px 0 10px}
+    .hero h1{font-family:"Great Vibes", cursive; font-size:72px; line-height:1; margin:0 0 8px; color:transparent; background:linear-gradient(135deg, var(--accent), #ffffff, var(--accent-2)); -webkit-background-clip:text; background-clip:text; text-shadow:0 0 0 transparent; animation:shine 6s linear infinite} @keyframes shine{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+    .tag{display:inline-flex; gap:8px; align-items:center; background:linear-gradient(90deg,rgba(255,107,158,.15),rgba(139,92,246,.15)); border:1px solid rgba(255,255,255,.08); padding:8px 14px; border-radius:999px; font-size:14px; color:var(--muted)}
+    .hero p{margin:8px 0 16px; color:var(--muted)}
+    .cta{display:flex; gap:12px; flex-wrap:wrap}
+    .btn{appearance:none; border:none; cursor:pointer; border-radius:14px; padding:12px 18px; font-weight:600}
+    .btn-primary{background:linear-gradient(135deg,var(--accent),var(--accent-2)); color:#fff; box-shadow:0 10px 30px rgba(139,92,246,.25)}
+    .btn-ghost{background:#ffffff0f; color:#fff; border:1px solid #ffffff22}
+    .photo-frame{position:relative; border-radius:24px; overflow:hidden; aspect-ratio:4/5; border:1px solid #ffffff19; box-shadow:0 12px 50px rgba(0,0,0,.35)}
+    .photo-frame img{width:100%; height:100%; object-fit:cover; display:block; filter:saturate(1.1)}
+    .floating-heart{position:absolute; inset:auto 16px 16px auto; background:#ffffff10; border:1px solid #ffffff22; padding:10px 14px; border-radius:999px; font-size:14px}
+
+    section{margin:56px 0;}
+    .section-title{font-size:28px; font-weight:700; margin:0 0 18px}
+    .subtitle{color:var(--muted); margin-top:-6px}
+
+    .grid{display:grid; gap:16px}
+    .grid-3{grid-template-columns:repeat(3, 1fr)}
+    .grid-2{grid-template-columns:repeat(2, 1fr)}
+    @media (max-width: 900px){ .hero{grid-template-columns:1fr; padding-top:20px} .grid-3{grid-template-columns:1fr} .grid-2{grid-template-columns:1fr} }
+    .card{background:var(--card); border:1px solid #ffffff12; border-radius:20px; padding:18px; box-shadow:0 8px 30px rgba(0,0,0,.25)}
+    .card h3{margin:0 0 8px; font-size:18px}
+    .card p{margin:0; color:var(--muted)}
+
+    .timeline{position:relative; margin:10px 0}
+    .timeline::before{content:""; position:absolute; left:12px; top:0; bottom:0; width:2px; background:linear-gradient(var(--accent),transparent)}
+    .moment{position:relative; padding-left:36px; margin:16px 0}
+    .dot{position:absolute; left:6px; top:.45rem; width:12px; height:12px; border-radius:50%; background:var(--accent); box-shadow:0 0 0 4px rgba(255,107,158,.2)}
+
+    .gallery{display:grid; grid-template-columns:repeat(6,1fr); gap:8px}
+    .gallery .g{aspect-ratio:1/1; border-radius:14px; overflow:hidden; border:1px solid #ffffff12}
+    .gallery img{width:100%; height:100%; object-fit:cover}
+    @media (max-width:900px){ .gallery{grid-template-columns:repeat(3,1fr)} }
+
+    .letter{font-size:16px; white-space:pre-wrap; background:linear-gradient(180deg,#ffffff06,#ffffff03); border:1px dashed #ffffff22}
+
+    footer{margin:40px 0 24px; text-align:center; color:var(--muted); font-size:13px}
+
+    .music{position:fixed; right:16px; bottom:16px; display:flex; align-items:center; gap:8px; background:#ffffff0f; color:#fff; border:1px solid #ffffff22; border-radius:999px; padding:10px 14px; box-shadow:0 8px 30px rgba(0,0,0,.35)}
+    .music button{background:transparent; border:none; color:#fff; cursor:pointer; font-weight:700}
+
+    .type{display:inline-block; border-right:2px solid var(--accent); white-space:nowrap; overflow:hidden}
+
+    .surprise{background:linear-gradient(135deg, #1f1f2b, #14141d); border:1px solid #ffffff14}
+
+    #stars{position:fixed; inset:0; pointer-events:none; z-index:0; opacity:.75}
+    #confetti{position:fixed; inset:0; pointer-events:none; z-index:1}
+  </style>
+</head>
+<body>
+  <canvas id="stars"></canvas>
+  <canvas id="confetti"></canvas>
+
+  <div class="container">
+
+    <section class="hero">
+      <div>
+        <span class="tag">To my favorite person • <span id="today"></span></span>
+        <h1>For You, <span style="color:var(--accent)">Rupal</span></h1>
+        <p class="type" id="typewriter" aria-label="typewriter">Rupal, you feel like cinema—every scene better than the last 🎬✨</p>
+        <div class="cta">
+          <button class="btn btn-primary" id="celebrate">Celebrate Us</button>
+          <a class="btn btn-ghost" href="#letter">Read my letter</a>
+        </div>
+      </div>
+      <div class="photo-frame">
+  <img src="Big/single.jpeg" alt="Your favorite photo together" />
+  <span class="floating-heart">R + ♥ = ∞</span>
+</div>
+    </section>
+
+    <section>
+      <h2 class="section-title">Why I love you</h2>
+      <p class="subtitle">A few (out of endless) reasons I’m grateful for you.</p>
+      <div class="grid grid-3">
+        <div class="card"><h3>Your Smile</h3><p>It’s my daily dose of sunshine, even on cloudy days.</p></div>
+        <div class="card"><h3>Your Kind Heart</h3><p>You care deeply — for people, dreams, and tiny things that matter.</p></div>
+        <div class="card"><h3>Your Goofy Side</h3><p>You make me laugh till my cheeks hurt. Best feeling.</p></div>
+        <div class="card"><h3>Your Strength</h3><p>You keep going. You inspire me to be braver.</p></div>
+        <div class="card"><h3>Your Voice</h3><p>It’s home. I could listen forever.</p></div>
+        <div class="card"><h3>Us</h3><p>Together, everything feels lighter, softer, better.</p></div>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="section-title">Our little timeline</h2>
+      <p class="subtitle">Change these dates to your story 💫</p>
+      <div class="timeline">
+        <div class="moment"><div class="dot"></div><div class="card"><strong>First Trip</strong><br><span class="t">13 Oct 2023</span> — I still remember the butterflies.</div></div>
+        <div class="moment"><div class="dot"></div><div class="card"><strong>First Movie</strong><br><span class="t">23 Dec 2023</span> — We talked for hours like it was minutes.</div></div>
+        <div class="moment"><div class="dot"></div><div class="card"><strong>Officially us</strong><br><span class="t">30 May 2024</span> — Best decision ever.</div></div>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="section-title">Favorite snapshots</h2>
+      <p class="subtitle">Drop your own photos by replacing the links.</p>
+      <div class="gallery">
+  <div class="g"><img src="Memories/Memories 1.jpeg" alt="Memory 1"/></div>
+  <div class="g"><img src="Memories/Memories 2.jpeg" alt="Memory 2"/></div>
+  <div class="g"><img src="Memories/Memories 3.jpeg" alt="Memory 3"/></div>
+  <div class="g"><img src="Memories/Memories 4.jpeg" alt="Memory 4"/></div>
+  <div class="g"><img src="Memories/Memories 5.jpeg" alt="Memory 5"/></div>
+  <div class="g"><img src="Memories/Memories 6.jpeg" alt="Memory 6"/></div>
+</div>
+
+    </section>
+
+    <section class="card">
+  <h2 class="section-title" style="margin-bottom:4px">Countdown to our special day</h2>
+  <p class="subtitle" style="margin-top:0">Counting down to <b>19 February 2026</b> ❤️</p>
+  <div id="countdown" style="font-size:22px; font-weight:700; margin-top:10px"></div>
+</section>
+
+    <section class="card surprise">
+      <h2 class="section-title" style="margin:0 0 8px">Tap for a surprise reason</h2>
+      <p class="subtitle" style="margin:0 0 14px">(new one every time)</p>
+      <button class="btn btn-primary" id="surpriseBtn">Tell me a reason</button>
+      <p id="reason" style="margin-top:12px"></p>
+    </section>
+
+    <section id="letter">
+      <h2 class="section-title">A little letter to you</h2>
+      <div class="card letter" contenteditable="true" aria-label="Love letter">
+Dear Rupal,
+
+I made this for you because you deserve every bit of love and sparkle. Thank you for being my safe place, my loudest laugh, and my softest hug. No matter how busy life gets, I want you to know: I choose you — today and every day.
+
+Forever your fan,
+Sugga
+      </div>
+    </section>
+
+    <footer>
+      Made with ❤️ by Sugga. 
+    </footer>
+  </div>
+
+  <!-- Floating music -->
+  <div class="music" role="region" aria-label="music player">
+    <span>♪ Our song</span>
+    <button id="play">Play</button>
+
+    <!-- UPDATED AUDIO TAG -->
+    <audio id="audio" preload="auto">
+      <source src="song.mp3" type="audio/mpeg">
+    </audio>
+  </div>
+
+  <script>
+    // Starfield (cinematic background)
+    const starsCanvas = document.getElementById('stars');
+    const starsCtx = starsCanvas.getContext('2d');
+    function resizeStars(){starsCanvas.width=window.innerWidth; starsCanvas.height=window.innerHeight}
+    window.addEventListener('resize', resizeStars); resizeStars();
+    const STAR_COUNT = 180;
+    const stars = Array.from({length: STAR_COUNT}, () => ({
+      x: Math.random()*starsCanvas.width,
+      y: Math.random()*starsCanvas.height,
+      r: Math.random()*1.2+0.3,
+      a: Math.random()*0.6+0.2,
+      vx: (Math.random()-.5)*0.05,
+      vy: (Math.random()-.5)*0.05
+    }));
+    function drawStars(){
+      starsCtx.clearRect(0,0,starsCanvas.width,starsCanvas.height);
+      for(const s of stars){
+        s.x += s.vx; s.y += s.vy; s.a += (Math.random()-.5)*0.04;
+        if(s.x<0) s.x=starsCanvas.width; if(s.x>starsCanvas.width) s.x=0;
+        if(s.y<0) s.y=starsCanvas.height; if(s.y>starsCanvas.height) s.y=0;
+        starsCtx.globalAlpha = Math.max(0.15, Math.min(0.85, s.a));
+        starsCtx.beginPath();
+        starsCtx.arc(s.x, s.y, s.r, 0, Math.PI*2);
+        starsCtx.fillStyle = '#ffffff';
+        starsCtx.fill();
+      }
+      requestAnimationFrame(drawStars);
+    }
+    drawStars();
+
+    // Today tag
+    const todayEl = document.getElementById('today');
+    todayEl.textContent = new Date().toLocaleDateString(undefined, { year:'numeric', month:'short', day:'2-digit' });
+
+    // Typewriter effect
+    (function(){
+      const el = document.getElementById('typewriter');
+      const text = el.textContent.trim();
+      el.textContent = '';
+      let i = 0;
+      function tick(){
+        el.textContent = text.slice(0, i++);
+        if(i <= text.length){ setTimeout(tick, 35); }
+        else { el.style.borderRight = '2px solid transparent'; }
+      }
+      tick();
+    })();
+
+    // Countdown — set your date here (YYYY-MM-DD)
+const targetDate = new Date('2026-02-19T00:00:00');
+const cd = document.getElementById('countdown');
+
+function renderCountdown(){
+  const now = new Date();
+  const diff = targetDate - now;
+
+  if(diff <= 0){
+    cd.textContent = "It's here! 🎉❤️";
+    return;
+  }
+
+  const d = Math.floor(diff / (1000*60*60*24));
+  const h = Math.floor(diff / (1000*60*60)) % 24;
+  const m = Math.floor(diff / (1000*60)) % 60;
+  const s = Math.floor(diff / 1000) % 60;
+
+  cd.textContent = `${d} days • ${h} hrs • ${m} mins • ${s} secs`;
+}
+
+renderCountdown();
+setInterval(renderCountdown, 1000);
+
+
+    // Surprise reasons
+    const reasons = [
+      'You make even silence feel comfortable.',
+      'You believe in me when I forget how to.',
+      'Every goodbye makes me excited for the next hello.',
+      'You turn ordinary moments into core memories.',
+      'Your laugh is my favorite playlist.',
+      'Home is wherever you are.'
+    ];
+    document.getElementById('surpriseBtn').addEventListener('click', () => {
+      const r = reasons[Math.floor(Math.random()*reasons.length)];
+      document.getElementById('reason').textContent = r;
+    });
+
+    // UPDATED Music controls (with error handling)
+    const audio = document.getElementById('audio');
+    const playBtn = document.getElementById('play');
+
+    playBtn.addEventListener('click', async () => {
+      try {
+        if (audio.paused) {
+          await audio.play();
+          playBtn.textContent = "Pause";
+        } else {
+          audio.pause();
+          playBtn.textContent = "Play";
+        }
+      } catch (err) {
+        alert("Audio not playing. Make sure song.mp3 is in the SAME folder as index.html");
+        console.log(err);
+      }
+    });
+
+    // Confetti (UPDATED colors)
+    const cnv = document.getElementById('confetti');
+    const ctx = cnv.getContext('2d');
+    let W, H, particles=[];
+    function resize(){ W = cnv.width = window.innerWidth; H = cnv.height = window.innerHeight; }
+    window.addEventListener('resize', resize); resize();
+
+    function burst(x, y){
+      for(let i=0;i<120;i++){
+        particles.push({
+          x, y,
+          vx:(Math.random()-0.5)*6,
+          vy:Math.random()*-6-2,
+          g:0.12+Math.random()*0.08,
+          s:2+Math.random()*3,
+          life:80+Math.random()*40,
+          c: Math.random()<.5 ? '#ffd166' : '#7c3aed'
+        });
+      }
+    }
+    function loop(){
+      ctx.clearRect(0,0,W,H);
+      particles = particles.filter(p=>p.life>0);
+      for(const p of particles){
+        p.life--; p.x += p.vx; p.y += p.vy; p.vy += p.g;
+        ctx.globalAlpha = Math.max(p.life/120, .2);
+        ctx.fillStyle = p.c;
+        ctx.fillRect(p.x, p.y, p.s, p.s);
+      }
+      requestAnimationFrame(loop);
+    }
+    loop();
+
+    document.getElementById('celebrate').addEventListener('click', () => {
+      burst(window.innerWidth*0.5, window.innerHeight*0.25);
+    });
+  </script>
+</body>
+</html>
